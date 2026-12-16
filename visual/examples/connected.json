@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "sqlite-state-connected",
+  "title": "Sqlite state: connected consumer",
+  "status": "example",
+  "view": "component",
+  "focus": "component",
+  "definitions": [
+    {
+      "id": "com.clodhub.sqlite-state",
+      "name": "Sqlite state",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/sqlite-state",
+      "version": "0.1.0",
+      "ports": [
+        {
+          "id": "transactional-state",
+          "name": "Transactional state",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/transactional-state",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": []
+    },
+    {
+      "id": "consumer",
+      "name": "Example application consumer",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "transactional-state",
+          "name": "Transactional state",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/transactional-state",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "component",
+      "name": "Sqlite state",
+      "definition": "com.clodhub.sqlite-state",
+      "configuration": {}
+    },
+    {
+      "id": "consumer",
+      "name": "Example consumer",
+      "definition": "consumer",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "component",
+        "port": "transactional-state"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "transactional-state"
+      }
+    }
+  ]
+}

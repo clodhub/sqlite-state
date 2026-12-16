@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "jobs": [
+    "transactional-state"
+  ],
+  "profiles": [
+    {
+      "id": "local",
+      "load": {},
+      "cost": "none",
+      "regions": [
+        "any"
+      ],
+      "compliance": [],
+      "notes": "Performance is unmeasured; database operation checks are recorded separately."
+    }
+  ],
+  "notes": "No successful live-provider claim is implied."
+}

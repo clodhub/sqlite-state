@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "stores": [
+    {
+      "id": "transactional-state",
+      "schema": {
+        "name": "com.clodhub/transactional-state-state",
+        "version": "1.0.0",
+        "file": "interfaces/state.schema.json"
+      }
+    }
+  ],
+  "export": [
+    {
+      "format": "ndjson",
+      "portable": true,
+      "operation": "exportAll",
+      "description": "Current state and durable request results; domain snapshots bind namespace, organisation and a SHA-256 digest."
+    }
+  ],
+  "import": [
+    {
+      "format": "ndjson",
+      "portable": true,
+      "operation": "importAll"
+    }
+  ],
+  "steps": [],
+  "verification": {
+    "counts": true,
+    "checksums": "sha256",
+    "sampleReadBack": 1,
+    "endToEnd": "tests/web.test.mjs"
+  },
+  "limits": {
+    "maxMegabytes": 15,
+    "requiresStop": true,
+    "cannotPreserve": []
+  },
+  "retention": {
+    "afterRemovalDays": 0
+  }
+}

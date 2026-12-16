@@ -1,0 +1,19 @@
+{
+  "id": "com.clodhub.sqlite-state",
+  "name": "Sqlite state",
+  "kind": "component",
+  "status": "example",
+  "package": "pkg:clod/com.clodhub/sqlite-state",
+  "version": "0.1.0",
+  "ports": [
+    {
+      "id": "transactional-state",
+      "name": "Transactional state",
+      "direction": "output",
+      "kind": "interface",
+      "type": "com.clodhub/transactional-state",
+      "version": "1.0.0"
+    }
+  ],
+  "settings": []
+}
